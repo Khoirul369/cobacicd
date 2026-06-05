@@ -5,9 +5,17 @@ import ExperienceSection from "@/components/landing/ExperienceSection";
 import SkillsSection from "@/components/landing/SkillsSection";
 import ContactSection from "@/components/landing/ContactSection";
 import Footer from "@/components/landing/Footer";
+import SetupRequired from "@/components/SetupRequired";
 import { createClient } from "@/lib/supabase/server";
+import { getSupabaseEnv } from "@/lib/supabase/env";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
+  if (!getSupabaseEnv()) {
+    return <SetupRequired />;
+  }
+
   const supabase = await createClient();
 
   const [
